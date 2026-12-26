@@ -33,7 +33,21 @@ Hosted 24/7 on Google Cloud Run (`prestige-store-agent`, region `us-central1`) o
 - **No voice-note replies yet.**
 - **No automated HO PDF/PNG offer ingestion yet.**
 
-## 4. Master Roadmap (What Is Left to Build)
+## 4. Master Roadmap & Realistic Timelines
+
+*(Note: Timelines assume ~1–2 focused hours per day alongside testing.)*
+
+| Release | What Goes Live | Realistic Timeline |
+| :--- | :--- | :--- |
+| **v1.0 + v1.0.1** (Live) | Core Store Concierge on Google ADK + FastMCP + Cloud Run + Supabase + Meta WhatsApp. Includes FAQs, service routing, E0/E1 induction guide, chat memory, Tanglish/English mirroring, profile photos, `30.0s` MCP timeout, and strict scope/anti-hallucination guardrails. | **Completed** (Dec 26, 2026) |
+| **v1.1** — Smart Pricing & Unanswered Logger | Python parser for the monthly/bi-monthly HO Excel sheet (`Pricelist01122026.xlsx`) into `store_pricelist` in Supabase. Plain-English pricing labels (**MRP** & **Offer Price / MOP** + Exchange tiers + Chimney Combi). Unanswered-question logger + basic WhatsApp HITL alert to the store owner. | **3 – 5 days** |
+| **v1.2** — Automated Offers & Multi-Store Ready | Batch pipeline to ingest unstructured HO **PDF/PNG** offers into `active_offers`. Dynamic `stores` table lookup using Meta's `phone_number_id` (replaces hardcoded `prestige_adyar`) so Store #2 can be onboarded in minutes. | **4 – 6 days** |
+| **v1.3** — In-Store QR Multilingual Concierge | Printed counter **QR code** opening WhatsApp with Ananya for walk-in customers facing language barriers (Hindi, Telugu, etc.), with a **HITL staff relay** alerting store staff in Tamil/English. | **2 – 4 days** |
+| **v2.0** — 15-Hero Catalogue, 2-Hr Delivery, ERP Sync & Vouchers | WhatsApp Catalogue (15 hero items), live **store ERP stock sync**, 2-hour local delivery order flow, time-bound **3% discount vouchers** with redemption tracking, and **voice-note** input/output in the customer's language. | **2 – 3 weeks** |
+| **v2.1 (Separate Growth Track)** — SEO / AEO & Competitor Insights Automation | Scheduled Cloud Run job (separate from the live chat container) that pulls local competitor insights and trending search terms, generates structured **JSON knowledge bases** for new clients, updates Supabase + external JSON feeds (for **Google Business Profile** listings or a **Cloudflare** static page), and drives organic Answer Engine / SEO traffic directly to the WhatsApp bot. | **1 – 2 weeks** *(best built after v1.2, or offered as a paid add-on for future clients)* |
+
+### Future / Long-Term Ideas (Parking Lot — Do Not Build Yet)
+- Accessibility features for visually impaired customers.
 
 ### v1.1 — Smart Pricing, Plain-English Labels & Unanswered Logger (~3–5 days)
 - **HO Excel Pricelist Parser:** Build a Python script to convert the monthly/bi-monthly HO Excel sheet (e.g., `Pricelist01122026.xlsx`) into a clean `store_pricelist` table in Supabase.
