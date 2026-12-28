@@ -47,3 +47,15 @@ Hosted 24/7 on Google Cloud Run (`prestige-store-agent`, region `us-central1`) o
 | **v2.1** — SEO / AEO & Competitor Insights (Growth Track) | Separate scheduled Cloud Run job that pulls local competitor insights and search terms, builds structured **JSON knowledge bases**, and syncs to Supabase + Google Business Profile / Cloudflare static pages to drive **organic pull traffic** to the bot. | **1 – 2 weeks** |
 | **v2.2** — Store Owner Dashboard (Enterprise UI) | Real-time web dashboard over Supabase showing: live conversations & HITL approval queue, orders received, 3% voucher usage, fallback/unanswered logs, and funnel analytics (initiated, purchase intent, abandoned, source breakdown). | **1 – 2 weeks** |
 | **v3.0** — Accessibility Track (Parking Lot) | **Speech-impaired** in-store assist mode (tap/button + visual quick-reply flows) first, followed later by **visually impaired** voice-first guidance. | **Future** |
+
+- **v1.0.2 — Welcome Scaffolding & Feedback (Dec 28, 2026):**
+  - Added interactive WhatsApp Reply Buttons (`Timings & Location`, `Service / Repair`, `What can I ask?`) and a List Menu with English, Tamil/Tanglish, and Telugu starter prompts.
+  - Added zero-LLM-cost webhook interception for `👍 Helpful` / `👎 Needs work` feedback buttons, logged directly to Supabase `public.bot_feedback`.
+
+- ## 5. Infrastructure & Business Snapshot
+- **Cloud Run Services (`us-central1`):** `prestige-store-agent`, `prestige-mcp-server`
+- **Live WhatsApp Number:** `+91 89398 04058`
+- **Supabase Tables:** `chat_history` (session/memory), `bot_feedback` (👍/👎 ratings)
+- **SaaS Brand & Entity:** LinguaPing (by Smart Concierge)
+- **Pricing Model:** ₹999–₹1,999/mo base SaaS (>85% gross margin within Meta's 1,000 free monthly service replies; Meta charges beyond 1,000 replies or for templates billed at actuals)
+- **Milestones:** NSRCEL application submitted (`KOTA-056056`, Dec 27, 2026) | Chennai store pilots pitching Jan 14, 2027
